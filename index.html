@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Code Reviewer</title>
+    <meta name="description" content="Mini AI Code Reviewer web application">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-microchip"></i>
+                <h1>AI Code Reviewer</h1>
+            </div>
+            <p class="subtitle">Get instant feedback on your code quality, bugs, and best practices.</p>
+        </header>
+
+        <main class="main-content">
+            <div class="editor-panel panel">
+                <div class="panel-header">
+                    <div class="header-controls">
+                        <select id="language-select" class="language-select" aria-label="Programming Language">
+                            <option value="javascript">JavaScript</option>
+                            <option value="python">Python</option>
+                            <option value="java">Java</option>
+                            <option value="cpp">C++</option>
+                            <option value="html">HTML</option>
+                            <option value="css">CSS</option>
+                        </select>
+                    </div>
+                    <div class="window-controls">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                    </div>
+                </div>
+                <div class="editor-container">
+                    <textarea id="code-input" placeholder="Paste your code here...&#10;&#10;function example() {&#10;  console.log('Hello World!');&#10;}" spellcheck="false" aria-label="Code Input"></textarea>
+                </div>
+                <div class="panel-footer">
+                    <button id="review-btn" class="primary-btn">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>Review Code</span>
+                    </button>
+                    <div id="error-message" class="error-message hidden">Please enter some code to review.</div>
+                </div>
+            </div>
+
+            <div id="results-panel" class="results-panel panel hidden">
+                <div class="panel-header">
+                    <h2>Review Results</h2>
+                    <div class="score-badge" id="score-badge">
+                        <span id="score-value">0</span>/10
+                    </div>
+                </div>
+                <div class="results-content">
+                    <div class="result-card loading-state hidden" id="loading-state">
+                        <div class="spinner"></div>
+                        <p>Analyzing code structure and logic...</p>
+                    </div>
+
+                    <div id="feedback-content" class="hidden">
+                        <div class="feedback-section issues">
+                            <h3><i class="fa-solid fa-bug"></i> Possible Issues</h3>
+                            <ul id="issues-list"></ul>
+                        </div>
+                        
+                        <div class="feedback-section suggestions">
+                            <h3><i class="fa-solid fa-lightbulb"></i> Suggestions</h3>
+                            <ul id="suggestions-list"></ul>
+                        </div>
+                        
+                        <div class="feedback-section best-practices">
+                            <h3><i class="fa-solid fa-medal"></i> Best Practices</h3>
+                            <ul id="practices-list"></ul>
+                        </div>
+
+                        <div class="feedback-section improved-code">
+                            <div class="section-header">
+                                <h3><i class="fa-solid fa-code"></i> Improved Code</h3>
+                                <button id="copy-btn" class="icon-btn" title="Copy to clipboard">
+                                    <i class="fa-regular fa-copy"></i>
+                                </button>
+                            </div>
+                            <div class="code-block-container">
+                                <pre><code id="improved-code-block"></code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
